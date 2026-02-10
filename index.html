@@ -6,67 +6,52 @@
   <title>Sadaf ✨</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", sans-serif;
-    }
-
     body {
+      margin: 0;
       height: 100vh;
-      background: radial-gradient(circle at top, #2b2e4a, #0f0f1a);
+      background: radial-gradient(circle at top, #1f1f3a, #0b0b14);
       display: flex;
       justify-content: center;
       align-items: center;
+      font-family: "Segoe UI", sans-serif;
       color: #fff;
       overflow: hidden;
     }
 
-    .container {
+    .card {
       text-align: center;
       padding: 40px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 0 40px rgba(255, 182, 193, 0.25);
-      animation: fadeIn 2s ease forwards;
       max-width: 420px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 40px rgba(255,182,193,0.25);
+      animation: fadeIn 2s ease forwards;
     }
 
     h1 {
-      font-size: 2.7em;
-      margin-bottom: 15px;
       color: #ffd1dc;
-    }
-
-    p {
-      font-size: 1.1em;
-      line-height: 1.7;
+      font-size: 2.7em;
       margin-bottom: 20px;
-      opacity: 0;
-      animation: slideUp 1.5s ease forwards;
-      animation-delay: 1s;
     }
 
-    .highlight {
-      color: #ffb6c1;
-      font-weight: 600;
+    #line {
+      font-size: 1.25em;
+      line-height: 1.7;
+      min-height: 90px;
+      transition: opacity 0.6s ease;
     }
 
     button {
-      margin-top: 20px;
-      padding: 12px 30px;
+      margin-top: 30px;
+      padding: 12px 34px;
       border: none;
       border-radius: 30px;
       background: #ffb6c1;
       color: #1a1a2e;
       font-size: 1em;
       cursor: pointer;
-      transition: 0.3s ease;
-      opacity: 0;
-      animation: fadeIn 1.5s ease forwards;
-      animation-delay: 2.5s;
+      transition: 0.3s;
     }
 
     button:hover {
@@ -74,80 +59,68 @@
       background: #ffd1dc;
     }
 
-    #secret {
-      margin-top: 25px;
+    .urdu {
+      margin-top: 30px;
+      font-size: 1.1em;
       font-style: italic;
-      display: none;
       color: #f5f5f5;
-    }
-
-    .sparkle {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: #ffd1dc;
-      border-radius: 50%;
-      animation: float 6s infinite ease-in-out;
-      opacity: 0.7;
+      display: none;
+      line-height: 1.8;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    @keyframes float {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-30px); }
-      100% { transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
+  <div class="card">
     <h1>Sadaf ✨</h1>
 
-    <p>
-      Some people are just names in our life.<br>
-      Some become habits.<br><br>
-      But you, <span class="highlight">my Fairy</span>,<br>
-      feel like a line of destiny<br>
-      written quietly into my code.
-    </p>
+    <div id="line">
+      Click gently. Some things unfold slowly.
+    </div>
 
-    <button onclick="reveal()">Click once, Fairy 🧚‍♀️</button>
+    <button onclick="nextLine()">Click</button>
 
-    <div id="secret">
-      In every version of my future,<br>
-      I’d still choose the same constant.<br><br>
-      <strong>Sadaf == Fairy ✨</strong>
+    <div class="urdu" id="urdu">
+      تم ملوگی تو مانوں گا<br>
+      معجزے آج بھی ہوتے ہیں
     </div>
   </div>
 
   <script>
-    function reveal() {
-      document.getElementById("secret").style.display = "block";
+    const lines = [
+      "Sadaf = Fairy 🧚‍♀️<br>Soft, rare, unreal.",
+      "Sadaf = Angel 🤍<br>The kind you don’t see, you just feel.",
+      "Sadaf = Mojza ✨<br>Something logic never explained.",
+      "Sadaf = Phool 🌸<br>Quietly making the world gentler.",
+      "Sadaf = Sukoon 🌙<br>The pause my chaos needed.",
+      "Sadaf = Dua 🤍<br>The one I never said aloud.",
+      "Sadaf = Wajah ✨<br>For believing again."
+    ];
+
+    let index = 0;
+
+    function nextLine() {
+      const text = document.getElementById("line");
+      text.style.opacity = 0;
+
+      setTimeout(() => {
+        if (index < lines.length) {
+          text.innerHTML = lines[index];
+          text.style.opacity = 1;
+          index++;
+        } else {
+          document.getElementById("urdu").style.display = "block";
+        }
+      }, 400);
     }
 
-    // sparkles
-    for (let i = 0; i < 25; i++) {
-      const s = document.createElement("div");
-      s.className = "sparkle";
-      s.style.left = Math.random() * 100 + "vw";
-      s.style.top = Math.random() * 100 + "vh";
-      s.style.animationDelay = Math.random() * 5 + "s";
-      document.body.appendChild(s);
-    }
-
-    console.log("For Sadaf 🌙");
-    console.log("Some call it code.");
-    console.log("I call it a feeling.");
+    console.log("For Sadaf.");
+    console.log("Some meanings need more than one click.");
   </script>
 
 </body>
